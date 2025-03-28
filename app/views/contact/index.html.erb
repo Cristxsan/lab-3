@@ -1,0 +1,24 @@
+<div class="form-container">
+  <h1 class="text-center mb-4">Contact Us</h1>
+  <%= form_with url: "/contact", method: "post", local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :name, "Name" %>
+      <%= f.text_field :name, class: "form-control", required: true %>
+    </div>
+    <div class="mb-3">
+      <%= f.label :email, "Email" %>
+      <%= f.email_field :email, class: "form-control", required: true %>
+    </div>
+    <div class="mb-3">
+      <%= f.label :message, "Message" %>
+      <%= f.text_area :message, class: "form-control", rows: 4, required: true %>
+    </div>
+    <%= f.submit "Send Message", class: "btn btn-primary w-100" %>
+  <% end %>
+
+  <% if flash[:notice] %>
+    <div class="alert alert-success mt-3">
+      <%= flash[:notice] %>
+    </div>
+  <% end %>
+</div>
